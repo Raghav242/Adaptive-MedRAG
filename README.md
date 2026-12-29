@@ -7,6 +7,12 @@ expert-labelled PubMedQA set) are split into adaptive, sentence- and section-awa
 BM25 keyword search and dense embeddings combined (hybrid), reranked with a cross-encoder, and then
 passed to the model. The project compares these choices and measures how much retrieval helps.
 
+## Architecture
+
+![Adaptive MedRAG architecture — adaptive chunking, hybrid retrieval, cross-encoder reranking and Qwen generation](docs/architecture/adaptive-medrag-architecture.svg)
+
+The default live pipeline searches cached chunks, reranks up to 100 candidates, and recovers the top three distinct full abstracts for generation. Explanation mode can abstain when retrieval evidence is weak; the evaluated yes/no/maybe mode is separate.
+
 ## Two ways to run it
 
 1. **Locally:** install once, then `python demo.py`. Works on Windows, macOS or Linux; a GPU is optional.
